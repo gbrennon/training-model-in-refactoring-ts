@@ -20,43 +20,43 @@ let TaskController = class TaskController {
     constructor(taskService) {
         this.taskService = taskService;
     }
-    async getAllTasks() {
+    async create(createTaskDto) {
+        return this.taskService.createTask(createTaskDto);
+    }
+    async findAll() {
         return this.taskService.getAllTasks();
     }
-    async getTaskById(id) {
+    async findOne(id) {
         return this.taskService.getTaskById(id);
     }
-    async createTask(taskData) {
-        return this.taskService.createTask(taskData);
+    async update(id, updateTaskDto) {
+        return this.taskService.updateTask(id, updateTaskDto);
     }
-    async updateTask(id, taskData) {
-        return this.taskService.updateTask(id, taskData);
-    }
-    async deleteTask(id) {
+    async remove(id) {
         return this.taskService.deleteTask(id);
     }
 };
 exports.TaskController = TaskController;
-__decorate([
-    (0, common_1.Get)(),
-    __metadata("design:type", Function),
-    __metadata("design:paramtypes", []),
-    __metadata("design:returntype", Promise)
-], TaskController.prototype, "getAllTasks", null);
-__decorate([
-    (0, common_1.Get)(':id'),
-    __param(0, (0, common_1.Param)('id')),
-    __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
-    __metadata("design:returntype", Promise)
-], TaskController.prototype, "getTaskById", null);
 __decorate([
     (0, common_1.Post)(),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [Object]),
     __metadata("design:returntype", Promise)
-], TaskController.prototype, "createTask", null);
+], TaskController.prototype, "create", null);
+__decorate([
+    (0, common_1.Get)(),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", Promise)
+], TaskController.prototype, "findAll", null);
+__decorate([
+    (0, common_1.Get)(':id'),
+    __param(0, (0, common_1.Param)('id')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", Promise)
+], TaskController.prototype, "findOne", null);
 __decorate([
     (0, common_1.Put)(':id'),
     __param(0, (0, common_1.Param)('id')),
@@ -64,7 +64,7 @@ __decorate([
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [String, Object]),
     __metadata("design:returntype", Promise)
-], TaskController.prototype, "updateTask", null);
+], TaskController.prototype, "update", null);
 __decorate([
     (0, common_1.Delete)(':id'),
     (0, common_1.HttpCode)(common_1.HttpStatus.NO_CONTENT),
@@ -72,7 +72,7 @@ __decorate([
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [String]),
     __metadata("design:returntype", Promise)
-], TaskController.prototype, "deleteTask", null);
+], TaskController.prototype, "remove", null);
 exports.TaskController = TaskController = __decorate([
     (0, common_1.Controller)('tasks'),
     __metadata("design:paramtypes", [task_service_1.TaskService])

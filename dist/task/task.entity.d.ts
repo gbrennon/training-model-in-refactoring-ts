@@ -1,8 +1,8 @@
-export interface Task {
+export declare class Task {
     id: string;
     title: string;
-    description?: string;
-    status: 'todo' | 'in-progress' | 'done';
+    description: string;
+    completed: boolean;
     createdAt: Date;
     updatedAt: Date;
 }

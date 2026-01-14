@@ -10,7 +10,17 @@ exports.AppService = void 0;
 const common_1 = require("@nestjs/common");
 let AppService = class AppService {
     getHello() {
-        return 'Hello World!';
+        return {
+            message: 'Welcome to the Task Management API!',
+            description: 'This is the root endpoint of the Task Management API. Use the endpoints below to manage your tasks.',
+            endpoints: {
+                tasks: '/tasks',
+                taskDetails: '/tasks/:id',
+                createTask: '/tasks (POST)',
+                updateTask: '/tasks/:id (PUT)',
+                deleteTask: '/tasks/:id (DELETE)'
+            }
+        };
     }
 };
 exports.AppService = AppService;

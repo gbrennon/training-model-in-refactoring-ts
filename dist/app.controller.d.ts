@@ -2,5 +2,15 @@ import { AppService } from './app.service';
 export declare class AppController {
     private readonly appService;
     constructor(appService: AppService);
-    getHello(): string;
+    getHello(): {
+        message: string;
+        description: string;
+        endpoints: {
+            tasks: string;
+            taskDetails: string;
+            createTask: string;
+            updateTask: string;
+            deleteTask: string;
+        };
+    };
 }
